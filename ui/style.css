@@ -1,0 +1,36 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    margin: 20px;
+}
+
+#visualization {
+    overflow: auto;
+}
+
+.node text {
+  font: 12px sans-serif;
+  fill: #000; /* Ensure text is black */
+}
+
+/* Style for the text link */
+.node a {
+    text-decoration: none;
+    fill: #000; /* Make link text black */
+}
+
+.link {
+  fill: none;
+  stroke: #ccc;
+  stroke-width: 2px;
+}
+
+.dependency-link {
+  fill: none;
+  stroke: #ff4136; /* red */
+  stroke-width: 1.5px;
+  stroke-dasharray: 4; /* make it dashed */
+}
+
+.main-icon {
+    background-color: white;
+}
