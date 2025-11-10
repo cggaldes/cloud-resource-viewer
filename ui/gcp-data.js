@@ -1,4 +1,4 @@
-const gcpData = {
+export const gcpData = {
     "name": "My GCP Organization",
     "type": "organization",
     "id": "123456789012",

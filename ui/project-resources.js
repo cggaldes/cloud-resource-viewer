@@ -1,4 +1,4 @@
-const projectResources = {
+export const projectResources = {
     "gcp-project-frontend": {
       "children": [
         {

@@ -1,0 +1,15 @@
+{
+  "hash": "1e3d5fda",
+  "configHash": "e2c5d94e",
+  "lockfileHash": "ce7c9dcc",
+  "browserHash": "48589b20",
+  "optimized": {
+    "d3": {
+      "src": "../../node_modules/d3/src/index.js",
+      "file": "d3.js",
+      "fileHash": "53748f81",
+      "needsInterop": false
+    }
+  },
+  "chunks": {}
+}

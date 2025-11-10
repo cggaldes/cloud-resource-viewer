@@ -1,12 +1,18 @@
+// Import the entire D3 library
+import * as d3 from 'd3';
+import { gcpData } from './gcp-data.js';
+import { projectResources } from './project-resources.js';
+
 // Set the dimensions and margins of the diagram
-const margin = {top: 20, right: 90, bottom: 30, left: 160},
-      width = 1200 - margin.left - margin.right,
-      height = 800 - margin.top - margin.bottom;
+const container = document.getElementById('visualization');
+const width = container.clientWidth;
+const height = container.clientHeight;
+const margin = {top: 20, right: 90, bottom: 30, left: 160};
 
 // Append the svg object to the body of the page
 const svg = d3.select("#visualization").append("svg")
-    .attr("width", width + margin.right + margin.left)
-    .attr("height", height + margin.top + margin.bottom);
+    .attr("width", width)
+    .attr("height", height);
 
 const g = svg.append("g");
 
@@ -25,7 +31,7 @@ let i = 0,
     root;
 
 // Declares a tree layout and assigns the size
-const treemap = d3.tree().size([height, width]);
+const treemap = d3.tree().size([height, width - margin.left - margin.right]);
 
 // Assigns parent, children, height, depth
 root = d3.hierarchy(gcpData, function(d) { return d.children; });
@@ -113,6 +119,14 @@ document.addEventListener('DOMContentLoaded', (event) => {
         collapse(root);
         update(root);
     });
+
+    const resetButton = document.getElementById('reset-scale-btn');
+    resetButton.addEventListener('click', () => {
+        svg.transition().duration(750).call(
+            zoom.transform,
+            d3.zoomIdentity.translate(margin.left, margin.top)
+        );
+    });
 });
 
 
@@ -179,6 +193,9 @@ function getNodeUrl(d) {
 
 // --- FINAL CORRECTED CLICK HANDLER ---
 function click(event, d) {
+    // Display details of the clicked node
+    displayNodeDetails(d);
+
     if (d.data.type === 'project') {
         // If children are collapsed, expand them
         if (d._children) {
@@ -220,6 +237,37 @@ function click(event, d) {
         }
     }
     update(d);
+}
+
+function displayNodeDetails(d) {
+    const detailsContainer = document.getElementById('node-details');
+    
+    // Clear previous details
+    detailsContainer.innerHTML = '';
+
+    // Create a table
+    const table = document.createElement('table');
+    table.className = 'table table-bordered';
+
+    // Create table body
+    const tbody = document.createElement('tbody');
+
+    // Add Name row
+    const nameRow = tbody.insertRow();
+    const nameCell1 = nameRow.insertCell();
+    nameCell1.innerHTML = '<strong>Name</strong>';
+    const nameCell2 = nameRow.insertCell();
+    nameCell2.textContent = d.data.name;
+
+    // Add ID row
+    const idRow = tbody.insertRow();
+    const idCell1 = idRow.insertCell();
+    idCell1.innerHTML = '<strong>ID</strong>';
+    const idCell2 = idRow.insertCell();
+    idCell2.textContent = d.data.id;
+
+    table.appendChild(tbody);
+    detailsContainer.appendChild(table);
 }
 
 

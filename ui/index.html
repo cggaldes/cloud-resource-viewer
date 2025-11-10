@@ -1,17 +1,56 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GCP Organization Viewer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <h1>GCP Organization Viewer</h1>
-  <button id="expand-all-btn">Expand All</button>
-  <button id="collapse-all-btn">Collapse All</button>
-  <div id="visualization"></div>
-  <script src="https://d3js.org/d3.v7.min.js"></script>
-  <script src="gcp-data.js"></script>
-  <script src="project-resources.js"></script>
-  <script src="main.js"></script>
+<body class="d-flex flex-column">
+
+  <header class="bg-light text-dark p-3 d-flex justify-content-between align-items-center">
+    <button class="btn btn-outline-secondary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+      &#9776; <!-- Hamburger Icon -->
+    </button>
+    <h1 class="m-0">GCP Organization Viewer</h1>
+    <div></div> <!-- Empty div for spacing -->
+  </header>
+
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="offcanvasMenuLabel">Menu</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <!-- Menu items will go here -->
+      <p>Menu content goes here.</p>
+    </div>
+  </div>
+
+  <div class="container-fluid flex-grow-1">
+    <div class="row h-100">
+      <main class="col-md-9 d-flex flex-column p-3" id="middle-column">
+        <div class="mb-2">
+          <button id="expand-all-btn" class="btn btn-primary">Expand All</button>
+          <button id="collapse-all-btn" class="btn btn-secondary">Collapse All</button>
+          <button id="reset-scale-btn" class="btn btn-info">Reset Scale</button>
+        </div>
+        <div id="visualization" class="flex-grow-1"></div>
+      </main>
+
+      <aside class="col-md-3 bg-light p-3" id="right-column">
+        <h5>Node Details</h5>
+        <div id="node-details"></div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="bg-light text-dark text-center p-3">
+    <p>Footer</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="main.js"></script>
 </body>
 </html>
